@@ -1,0 +1,26 @@
+Options -Indexes
+RewriteEngine On
+
+# ── Set this to your folder name ──────────────────────────
+# Since your folder is: C:\xampp\htdocs\metricpulse\analytics\
+RewriteBase /metricpulse/analytics/
+
+# Don't rewrite actual files or directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route all requests through index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Block direct access to sensitive files
+<FilesMatch "\.(env|sql|log|lock|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
